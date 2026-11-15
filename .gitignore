@@ -29,4 +29,4 @@ replay_pid*
 /bin/
 !/gradle/wrapper/gradle-wrapper.jar
 
-chat-core.code-workspace
+.vscode/chat-core.code-workspace

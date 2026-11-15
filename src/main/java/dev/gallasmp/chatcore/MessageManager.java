@@ -1,6 +1,8 @@
 package dev.gallasmp.chatcore;
 
 import java.io.File;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -14,6 +16,15 @@ final class MessageManager {
     MessageManager(ChatCorePlugin plugin, String language) {
         File file = new File(plugin.getDataFolder(), "messages_" + language + ".yml");
         messages = YamlConfiguration.loadConfiguration(file);
+        try (var stream = plugin.getResource("messages_" + language + ".yml")) {
+            if (stream != null) {
+                YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
+                        new InputStreamReader(stream, StandardCharsets.UTF_8));
+                messages.setDefaults(defaults);
+            }
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("Could not load bundled messages for " + language + ".", exception);
+        }
     }
 
     void send(CommandSender sender, String key) {

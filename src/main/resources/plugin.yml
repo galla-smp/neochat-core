@@ -4,14 +4,38 @@ main: dev.gallasmp.chatcore.ChatCorePlugin
 api-version: '26.1'
 softdepend:
   - LuckPerms
+libraries:
+  - com.google.code.gson:gson:2.13.2
+  - org.mariadb.jdbc:mariadb-java-client:3.5.3
 commands:
   chatcore:
-    description: Reload ChatCore configuration.
-    usage: /chatcore reload
+    description: Manage ChatCore.
+    usage: /chatcore <reload|stats>
+  mute:
+    description: Mute an online player.
+    usage: /mute <player> [duration] [reason]
+  unmute:
+    description: Unmute an online player.
+    usage: /unmute <player>
+  report:
+    description: Report an online player.
+    usage: /report <player> <reason>
 permissions:
   chatcore.admin:
-    description: Allows reloading ChatCore.
+    description: Allows managing ChatCore.
+    default: op
+  chatcore.moderate:
+    description: Allows muting and unmuting players.
+    default: op
+  chatcore.report:
+    description: Allows reporting players.
+    default: true
+  chatcore.report.receive:
+    description: Receives player reports.
     default: op
   chatcore.cooldown.bypass:
     description: Bypasses the chat cooldown.
+    default: op
+  chatcore.moderation.bypass:
+    description: Bypasses chat moderation checks and mutes.
     default: op

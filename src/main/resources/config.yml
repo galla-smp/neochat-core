@@ -8,6 +8,14 @@ chat:
   fallback-suffix: ""
   format: "&7[{prefix}{player}{suffix}&7] &f{message}"
 
+join-leave:
+  enabled: true
+  join: "&8[&a+&8] &7{prefix}{player}{suffix} &7joined the server."
+  leave: "&8[&c-&8] &7{prefix}{player}{suffix} &7left the server."
+  first-join: "&dWelcome {prefix}{player}{suffix} to the server for the first time!"
+  private-join: "&aWelcome back, {player}!"
+  first-join-private: "&dWelcome to the server for the first time, {player}!"
+
 tab:
   enabled: true
   update-interval-ticks: 40
@@ -16,3 +24,43 @@ tab:
     - "&dplay.galla-smp.fun"
   footer:
     - "&9discord.galla-smp.fun"
+
+storage:
+  type: json
+  json:
+    file: moderation.json
+  mariadb:
+    host: localhost
+    port: 3306
+    database: chatcore
+    username: chatcore
+    password: ""
+    use-ssl: false
+  tables:
+    players: players
+    mutes: chatcore_mutes
+    reports: chatcore_reports
+    analytics: chatcore_analytics
+  columns:
+    player-uuid: uuid
+    player-name: name
+    spam-score: spam_score
+    updated-at: updated_at
+
+moderation:
+  bypass-permission: chatcore.moderation.bypass
+  blocked-words-score-increase: 0
+  antispam:
+    enabled: true
+    window-seconds: 10
+    max-messages-per-window: 5
+    duplicate-window-seconds: 15
+    duplicate-count: 3
+    score-increase: 1
+    auto-mute-score: 7
+    auto-mute-duration-minutes: 10
+  manual-mute-duration: 10m
+  report:
+    webhook:
+      enabled: false
+      url: ""

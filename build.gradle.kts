@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.gallasmp"
-version = "1.0.4"
+version = "1.2.0"
 
 repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
@@ -13,6 +13,10 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.1.2.build.74-stable")
     compileOnly("net.luckperms:api:5.4")
+    compileOnly("com.google.code.gson:gson:2.13.2")
+    testImplementation("com.google.code.gson:gson:2.13.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
 
 java {
@@ -24,4 +28,8 @@ tasks.processResources {
     filesMatching("plugin.yml") {
         expand("version" to project.version)
     }
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

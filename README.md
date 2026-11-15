@@ -1,46 +1,64 @@
 # ChatCore
 
-A configurable chat and tab-list plugin for Paper 26.x, starting with 26.1 (including 26.2, 26.3, and later 26.x releases). LuckPerms is optional; when it is installed, its contextual prefix and suffix are used in chat and in the tab list.
+A configurable chat, tab-list, and moderation plugin for Paper 26.x, starting with 26.1. LuckPerms is optional; when installed, its contextual prefix and suffix are used in chat and in the tab list.
 
 ## Features
 
-- Per-player chat cooldown with a configurable bypass permission.
-- Configurable chat format using LuckPerms `{prefix}` and `{suffix}` metadata.
-- Configurable tab-list name, header, and footer.
-- English messages by default, with French messages included.
-- `/chatcore reload` reloads the configuration and messages.
+- Per-player chat cooldown and configurable bypass permission.
+- Configurable chat format and tab-list name, header, and footer.
+- Configurable public join, leave, and first-join messages, plus private welcome messages for returning and first-time players.
+- English by default, with French messages included.
+- Repeated-message and message-burst spam detection with a persistent spam score from 0 to 10.
+- Automatic and moderator-issued mutes.
+- Case-insensitive blocked words and phrases loaded from `plugins/ChatCore/blocked_words.txt`, one per line.
+- Player reports stored locally and delivered to online report receivers, with an optional HTTPS webhook.
+- Daily moderation analytics, summarized over the last 30 days by `/chatcore stats`.
 
 ## Build
 
 Requires JDK 25. The Gradle Wrapper downloads and uses the project's Gradle version automatically; no separate Gradle installation is needed.
 
-```shell
-# Windows PowerShell
+```powershell
 .\gradlew.bat build
-
-# macOS / Linux
-./gradlew build
 ```
 
 The plugin JAR is created in `build/libs/`.
 
-The project compiles against a stable Paper 26.1 API build and declares `26.1` as its minimum API version. This allows later 26.x releases to load it without tying server compatibility to a specific 26.1 patch release.
+The project compiles against a stable Paper 26.1 API build and declares `26.1` as its minimum API version.
 
-## Configuration
+## Installation and storage
 
-After the first server start, edit `plugins/ChatCore/config.yml`. Set `language` to `en` or `fr`; the corresponding `messages_en.yml` or `messages_fr.yml` file can be edited to customize messages. Use `&` color codes in configuration strings.
+Copy the JAR into the server's `plugins` folder and start Paper. ChatCore creates `config.yml`, `blocked_words.txt`, and the selected storage on first start. JSON storage is the default and is saved to `plugins/ChatCore/moderation.json`.
 
-The chat format supports `{prefix}`, `{player}`, `{suffix}`, and `{message}`. The tab name and header/footer support `{prefix}`, `{player}`, and `{suffix}`. Prefixes and suffixes come from LuckPerms when available, otherwise `chat.fallback-prefix` and `chat.fallback-suffix` are used.
+To use MariaDB, set `storage.type` to `mariadb` in `config.yml`, configure the connection under `storage.mariadb`, and restart the server. ChatCore creates the configured tables if they do not exist. The database account needs permission to create tables and add the player-score columns, as well as read and write access. Use a dedicated account, set a strong password, and enable TLS when supported by the server.
 
-Permission nodes:
+The table names are configurable under `storage.tables`. The default player-score table is `players`. Its UUID column (default `uuid`) must exist and uniquely identify a player. The configured name, spam-score, and updated-at columns are added if missing; their names can be changed under `storage.columns`. Mutes, reports, and daily analytics are kept in separate tables. Storage connection, table, and column changes require a server restart.
+
+## Moderation
+
+- `/mute <player> [duration] [reason]` mutes an online player. Durations use `30s`, `10m`, `2h`, `1d`, or `permanent`; the default duration is configured by `moderation.manual-mute-duration`.
+- `/unmute <player>` removes an online player's active mute.
+- `/report <player> <reason>` reports an online player. Reports are recorded in the selected storage and server log.
+- `/chatcore stats` shows report, spam, blocked-message, and mute totals for the last 30 days.
+- `/chatcore reload` reloads messages, chat configuration, and `blocked_words.txt`. Changes to storage settings still require a restart.
+
+The anti-spam detector counts message bursts and repeated messages. Each detection increases the player's score, capped at 10; reaching `moderation.antispam.auto-mute-score` applies an automatic mute. Detection windows, thresholds, score increments, and mute duration are configurable in `config.yml`. Set `moderation.report.webhook.enabled` to `true` and provide an HTTPS URL to forward reports. Webhook URLs are secrets and should not be shared.
+
+## Join and leave messages
+
+Configure these formats under `join-leave` in `config.yml`: `join`, `leave`, `first-join`, `private-join`, and `first-join-private`. Public messages replace Minecraft's default join/quit messages; the two private messages are sent only to the connecting player. A blank value disables that individual message. Formats support `&` color codes and the `{player}`, `{prefix}`, and `{suffix}` placeholders; prefix and suffix are read from LuckPerms when available. `/chatcore reload` reloads the messages.
+
+## Permissions
 
 | Permission | Default | Description |
 | --- | --- | --- |
-| `chatcore.admin` | Operators | Reload ChatCore |
+| `chatcore.admin` | Operators | Reload the plugin and view analytics |
+| `chatcore.moderate` | Operators | Mute and unmute players |
+| `chatcore.report` | Everyone | Submit reports |
+| `chatcore.report.receive` | Operators | Receive report notifications |
 | `chatcore.cooldown.bypass` | Operators | Bypass the chat cooldown |
+| `chatcore.moderation.bypass` | Operators | Bypass moderation checks and mutes |
 
 ## Versioning
 
-The default tab-list header and footer show `play.galla-smp.fun` and `discord.galla-smp.fun`, with the player's LuckPerms prefix and suffix beside their name. These values can be customized in `config.yml`.
-
-The current version is `1.0.4`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.
+The current version is `1.2.0`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.

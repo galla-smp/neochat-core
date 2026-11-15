@@ -1,0 +1,1 @@
+# Add one blocked word or phrase per line. Matching ignores letter case.

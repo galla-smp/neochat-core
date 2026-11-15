@@ -8,13 +8,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.entity.Player;
 
 final class ChatListener implements Listener {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
+    private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
 
     private final ChatCorePlugin plugin;
     private final LuckPermsMeta luckPermsMeta;
@@ -55,6 +58,11 @@ final class ChatListener implements Listener {
             }
         }
 
+        if (!plugin.getModerationService().checkChat(player, PLAIN.serialize(event.message()), event)) {
+            return;
+        }
+        plugin.getModerationService().recordMessage();
+
         String format = plugin.getConfig().getString(
                 "chat.format", "&7[{prefix}{player}{suffix}&7] &f{message}");
         String expanded = format
@@ -67,7 +75,13 @@ final class ChatListener implements Listener {
     }
 
     @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        plugin.getModerationService().loadPlayer(event.getPlayer());
+    }
+
+    @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         nextMessageAt.remove(event.getPlayer().getUniqueId());
+        plugin.getModerationService().onQuit(event.getPlayer());
     }
 }
