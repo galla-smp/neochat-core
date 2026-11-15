@@ -1,0 +1,17 @@
+name: ChatCore
+version: '${version}'
+main: dev.gallasmp.chatcore.ChatCorePlugin
+api-version: '26.1'
+softdepend:
+  - LuckPerms
+commands:
+  chatcore:
+    description: Reload ChatCore configuration.
+    usage: /chatcore reload
+permissions:
+  chatcore.admin:
+    description: Allows reloading ChatCore.
+    default: op
+  chatcore.cooldown.bypass:
+    description: Bypasses the chat cooldown.
+    default: op

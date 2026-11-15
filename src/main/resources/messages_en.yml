@@ -1,0 +1,5 @@
+prefix: "&8[&bChatCore&8] "
+no-permission: "&cYou do not have permission to use this command."
+usage: "&cUsage: /chatcore reload"
+reloaded: "&aChatCore configuration reloaded."
+cooldown: "&cPlease wait {seconds}s before sending another message."

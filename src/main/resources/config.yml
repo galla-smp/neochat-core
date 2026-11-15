@@ -1,0 +1,18 @@
+language: en
+
+chat:
+  enabled: true
+  cooldown-seconds: 2
+  cooldown-bypass-permission: chatcore.cooldown.bypass
+  fallback-prefix: ""
+  fallback-suffix: ""
+  format: "&7[{prefix}{player}{suffix}&7] &f{message}"
+
+tab:
+  enabled: true
+  update-interval-ticks: 40
+  name-format: "&f{prefix}{player}{suffix}"
+  header:
+    - "&dplay.galla-smp.fun"
+  footer:
+    - "&9discord.galla-smp.fun"
