@@ -36,6 +36,9 @@ permissions:
   chatcore.cooldown.bypass:
     description: Bypasses the chat cooldown.
     default: op
+  chatcore.chat.color:
+    description: Allows using MiniMessage, hex, gradient, and Minecraft color codes in chat.
+    default: false
   chatcore.moderation.bypass:
     description: Bypasses chat moderation checks and mutes.
     default: op

@@ -4,6 +4,7 @@ chat:
   enabled: true
   cooldown-seconds: 2
   cooldown-bypass-permission: chatcore.cooldown.bypass
+  color-permission: chatcore.chat.color
   fallback-prefix: ""
   fallback-suffix: ""
   format: "&7[{prefix}{player}{suffix}&7] &f{message}"

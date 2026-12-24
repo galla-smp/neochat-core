@@ -6,6 +6,7 @@ A configurable chat, tab-list, and moderation plugin for Paper 26.x, starting wi
 
 - Per-player chat cooldown and configurable bypass permission.
 - Configurable chat format and tab-list name, header, and footer.
+- Optional player chat colors and gradients through `chatcore.chat.color`.
 - Configurable public join, leave, and first-join messages, plus private welcome messages for returning and first-time players.
 - English by default, with French messages included.
 - Repeated-message and message-burst spam detection with a persistent spam score from 0 to 10.
@@ -57,8 +58,9 @@ Configure these formats under `join-leave` in `config.yml`: `join`, `leave`, `fi
 | `chatcore.report` | Everyone | Submit reports |
 | `chatcore.report.receive` | Operators | Receive report notifications |
 | `chatcore.cooldown.bypass` | Operators | Bypass the chat cooldown |
+| `chatcore.chat.color` | Nobody | Use Minecraft color codes, hex colors, MiniMessage, and gradients in chat |
 | `chatcore.moderation.bypass` | Operators | Bypass moderation checks and mutes |
 
 ## Versioning
 
-The current version is `1.2.1`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.
+The current version is `1.2.2`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.
