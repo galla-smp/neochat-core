@@ -61,4 +61,4 @@ Configure these formats under `join-leave` in `config.yml`: `join`, `leave`, `fi
 
 ## Versioning
 
-The current version is `1.2.0`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.
+The current version is `1.2.1`. Versions follow semantic versioning: patch for fixes, minor for backward-compatible features, and major for incompatible changes.
