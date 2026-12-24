@@ -6,7 +6,8 @@ A configurable chat, tab-list, and moderation plugin for Paper 26.x, starting wi
 
 - Per-player chat cooldown and configurable bypass permission.
 - Configurable chat format and tab-list name, header, and footer.
-- Optional player chat colors and gradients through `chatcore.chat.color`.
+- Minecraft color codes, hex colors, MiniMessage gradients, and compact gradients in chat and tab header/footer.
+- Optional player-authored chat formatting through `chatcore.chat.color`.
 - Configurable public join, leave, and first-join messages, plus private welcome messages for returning and first-time players.
 - English by default, with French messages included.
 - Repeated-message and message-burst spam detection with a persistent spam score from 0 to 10.
@@ -26,6 +27,61 @@ Requires JDK 25. The Gradle Wrapper downloads and uses the project's Gradle vers
 The plugin JAR is created in `build/libs/`.
 
 The project compiles against a stable Paper 26.1 API build and declares `26.1` as its minimum API version.
+
+## Chat and tab formatting
+
+Chat and tab text can use Minecraft legacy codes, hex colors, MiniMessage tags, and gradients. Legacy codes start with `&`:
+
+```text
+&aGreen &lBold &kObfuscated &rReset
+```
+
+Supported legacy formatting includes the standard Minecraft color and formatting codes (`0-9`, `a-f`, `k-o`, and `r`). Hex colors can be written as `&#RRGGBB`:
+
+```text
+&#FF5555Red text &#5555FFBlue text
+```
+
+MiniMessage gradients use `<gradient:#start:#end>text</gradient>`:
+
+```text
+<gradient:#FF5555:#5555FF>Gradient text</gradient>
+```
+
+The compact ChatCore gradient syntax is also supported:
+
+```text
+<#FF5555text#5555FF>
+```
+
+An optional legacy formatting code can be placed after the start color in that compact syntax, for example `&#`/`<#`...; ChatCore converts supported codes to the corresponding MiniMessage formatting.
+
+In `chat.format`, `{prefix}`, `{player}`, and `{suffix}` are expanded before formatting. For example, a LuckPerms prefix can receive a gradient:
+
+```yaml
+chat:
+  format: "&7[<gradient:#FF5555:#5555FF>{prefix}</gradient>&7] {player} &8> &f{message}"
+```
+
+Players with `chatcore.chat.color` can use formatting in their sent chat messages. Without this permission, formatting sent by the player is not interpreted as ChatCore formatting. The permission is configurable under `chat.color-permission`:
+
+```yaml
+chat:
+  color-permission: chatcore.chat.color
+```
+
+The tab name, header, and footer use the same formatter. Header/footer entries and `tab.name-format` can therefore use legacy codes and gradients:
+
+```yaml
+tab:
+  name-format: "&7[<gradient:#FF5555:#5555FF>{prefix}{player}{suffix}</gradient>&7]"
+  header:
+    - "<gradient:#FF5555:#5555FF>play.galla-smp.fun</gradient>"
+  footer:
+    - "&9discord.galla-smp.fun"
+```
+
+Formatting examples in chat are user-entered text and should be assigned only to trusted groups when appropriate.
 
 ## Installation and storage
 
@@ -58,7 +114,7 @@ Configure these formats under `join-leave` in `config.yml`: `join`, `leave`, `fi
 | `chatcore.report` | Everyone | Submit reports |
 | `chatcore.report.receive` | Operators | Receive report notifications |
 | `chatcore.cooldown.bypass` | Operators | Bypass the chat cooldown |
-| `chatcore.chat.color` | Nobody | Use Minecraft color codes, hex colors, MiniMessage, and gradients in chat |
+| `chatcore.chat.color` | Nobody | Use Minecraft color codes, hex colors, MiniMessage tags, and gradients in sent chat messages |
 | `chatcore.moderation.bypass` | Operators | Bypass moderation checks and mutes |
 
 ## Versioning
